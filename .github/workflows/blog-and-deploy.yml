@@ -86,7 +86,8 @@ jobs:
           user="$(printf '%s' "$RAW_USER" | tr -d '"'"'"'`<>[:space:]')"
           [ -n "$host" ] && echo "::add-mask::$host"
           [ -n "$user" ] && echo "::add-mask::$user"
-          if [ -z "$host" ] || ! getent hosts "$host" >/dev/null; then
+          # An IP address needs no lookup; a host name must resolve.
+          if [ -z "$host" ] || { ! [[ "$host" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]] && ! getent hosts "$host" >/dev/null; }; then
             # Describe the saved value without revealing it.
             v="$RAW_SERVER"
             echo "::error::FTP_SERVER is not a usable server address. Saved value: ${#v} characters; digits=$(printf '%s' "$v" | tr -cd '0-9' | wc -c), letters=$(printf '%s' "$v" | tr -cd 'A-Za-z' | wc -c), dots=$(printf '%s' "$v" | tr -cd '.' | wc -c), spaces=$(printf '%s' "$v" | tr -cd ' \t\r\n' | wc -c), at-signs=$(printf '%s' "$v" | tr -cd '@' | wc -c), colons=$(printf '%s' "$v" | tr -cd ':' | wc -c), slashes=$(printf '%s' "$v" | tr -cd '/' | wc -c). Expected something like 147.79.103.191 (14 characters, 11 digits, 3 dots)."
