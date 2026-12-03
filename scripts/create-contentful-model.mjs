@@ -9,8 +9,8 @@
 const space = process.env.CONTENTFUL_SPACE_ID;
 const token = process.env.CONTENTFUL_MANAGEMENT_TOKEN;
 const envId = process.env.CONTENTFUL_ENVIRONMENT || 'master';
-const postTypeId = process.env.CONTENT_TYPE_ID || 'blogPost';
-const faqTypeId = process.env.FAQ_TYPE_ID || 'faq';
+const postTypeId = process.env.CONTENT_TYPE_ID || 'blogPk';
+const faqTypeId = process.env.FAQ_TYPE_ID || 'pkFaq';
 if (!space || !token) { console.error('Set CONTENTFUL_SPACE_ID and CONTENTFUL_MANAGEMENT_TOKEN.'); process.exit(1); }
 
 const api = `https://api.contentful.com/spaces/${space}/environments/${envId}/content_types`;
@@ -19,6 +19,10 @@ const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application
 async function upsertType(id, body, controls) {
   const url = `${api}/${id}`;
   const existing = await fetch(url, { headers });
+  if (existing.ok && process.env.FORCE !== '1') {
+    console.log(`Content type "${id}" already exists; left unchanged (set FORCE=1 to overwrite it).`);
+    return;
+  }
   const version = existing.ok ? (await existing.json()).sys.version : undefined;
   const put = await fetch(url, { method: 'PUT', headers: version ? { ...headers, 'X-Contentful-Version': String(version) } : headers, body: JSON.stringify(body) });
   if (!put.ok) throw new Error(`${id}: save failed ${put.status} ${await put.text()}`);

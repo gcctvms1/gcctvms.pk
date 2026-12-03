@@ -16,7 +16,7 @@
 //   CONTENTFUL_SPACE_ID        required (unless --mock)
 //   CONTENTFUL_DELIVERY_TOKEN  required (unless --mock) - Content Delivery API token
 //   CONTENTFUL_ENVIRONMENT     default "master"
-//   CONTENT_TYPE_ID            default "blogPost"
+//   CONTENT_TYPE_ID            default "blogPk" (the Pakistan blog type in the shared GCCTVMS space)
 //   SITE_DIR                   default "." (folder that holds index.html and blog/)
 //   SITE_URL                   default "https://gcctvms.pk"
 //   POSTS_PER_PAGE             default 12
@@ -30,7 +30,7 @@ import path from 'node:path';
 const env = process.env;
 const SITE_DIR = path.resolve(env.SITE_DIR || '.');
 const SITE_URL = (env.SITE_URL || 'https://gcctvms.pk').replace(/\/$/, '');
-const CONTENT_TYPE = env.CONTENT_TYPE_ID || 'blogPost';
+const CONTENT_TYPE = env.CONTENT_TYPE_ID || 'blogPk';
 const PER_PAGE = Number(env.POSTS_PER_PAGE || 12);
 const NOINDEX_BELOW = Number(env.NOINDEX_BELOW || 3);
 const TZ = 'Asia/Karachi';
@@ -165,7 +165,8 @@ function normalise(data) {
     seen.add(slug);
     const img = assets.get((f.coverImage || f.featuredImage)?.sys?.id);
     const words = rt.text(f.body).split(/\s+/).filter(Boolean).length;
-    const readTime = Number.isInteger(f.readTime) && f.readTime > 0 ? f.readTime : Math.max(1, Math.round(words / 200));
+    const rt0 = f.readTime ?? f.readTimeMinutes;
+    const readTime = Number.isInteger(rt0) && rt0 > 0 ? rt0 : Math.max(1, Math.round(words / 200));
     posts.push({
       id: e.sys.id, slug, title,
       cardTitle: str(f.cardTitle) || title,
@@ -187,7 +188,7 @@ function normalise(data) {
       ctaHeading: str(f.ctaHeading) || 'Want your cameras watched live?',
       ctaText: str(f.ctaText) || 'Schedule a call and tell us about your property and cameras.',
       faqTitle: str(f.faqTitle) || 'Frequently Asked Questions',
-      faqs: readFaqs(f.faqs),
+      faqs: readFaqs(f.faqs || f.faQs),
     });
   }
   posts.sort((a, b) => new Date(b.publishDate) - new Date(a.publishDate));

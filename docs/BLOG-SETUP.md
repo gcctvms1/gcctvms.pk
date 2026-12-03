@@ -11,7 +11,7 @@ build publishes the ones that are due.
 
 ## Content model
 
-### `blogPost` ("Blog Post")
+### `blogPk` ("blogPK", in the shared GCCTVMS space)
 
 | Name | Field ID | Type | Required | Used for |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ build publishes the ones that are due.
 | Publish Date | `publishDate` | Date & time | Yes | Post goes live at the first daily build after this time |
 | Author | `author` | Short text | No | Defaults to "GCCTVMS Editorial Team" |
 | Category | `category` | Short text | No | Label above the title and on the card (defaults to "Security Insights") |
-| Read Time | `readTime` | Integer | No | Minutes; calculated from the body when empty |
+| Read Time | `readTime` (or `readTimeMinutes`) | Integer | No | Minutes; calculated from the body when empty |
 | Direct Answer | `directAnswer` | Long text | No | "Direct answer" box at the top of the post |
 | Body | `body` | Rich text | Yes | The article (Heading 1 is shown as Heading 2) |
 | CTA Heading | `ctaHeading` | Short text | No | Call-to-action box at the end (default: "Want your cameras watched live?") |
@@ -33,9 +33,9 @@ build publishes the ones that are due.
 | Meta Description | `metaDescription` | Short text | No | Google snippet, max 160 (falls back to Excerpt) |
 | Breadcrumb Label | `breadcrumbLabel` | Short text | No | Last breadcrumb item (falls back to Card Title, then Title) |
 | FAQ Title | `faqTitle` | Short text | No | Heading of the FAQ block (default: "Frequently Asked Questions") |
-| FAQs | `faqs` | References, many (FAQ) | No | FAQ block plus FAQ rich-result markup |
+| FAQs | `faQs` (or `faqs`) | References, many (PK FAQ) | No | FAQ block plus FAQ rich-result markup |
 
-### `faq` ("FAQ")
+### `pkFaq` ("PK FAQ")
 
 | Name | Field ID | Type | Required |
 |---|---|---|---|
@@ -82,7 +82,7 @@ From then on, every run of the workflow updates `live` and Hostinger deploys it 
 |---|---|---|
 | `SITE_URL` | `https://gcctvms.pk` | Domain used in canonical links, sitemap and structured data. |
 | `CONTENTFUL_ENVIRONMENT` | `master` | Contentful environment. |
-| `CONTENT_TYPE_ID` | `blogPost` | API identifier of the Blog Post content type, if yours is different. |
+| `CONTENT_TYPE_ID` | `blogPk` | API identifier of the Blog Post content type, if yours is different. |
 | `USE_FTP` | on when FTP secrets exist | Uploads the site over FTP using the `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` secrets (optional `FTP_SERVER_DIR`, default `public_html/`, and `FTP_PROTOCOL`). Set to `false` to turn it off. |
 
 ## Running it
