@@ -123,11 +123,21 @@ jobs:
 
           dir="${FTP_DIR%/}"
           if [ -z "$dir" ]; then
-            if printf '%s\n' "$listing" | grep -qx 'public_html/'; then dir=public_html
+            # If the FTP login already lands in the web root (index.html is there), upload there.
+            if printf '%s\n' "$listing" | grep -qx 'index.html'; then dir=.
+            elif printf '%s\n' "$listing" | grep -qx 'public_html/'; then dir=public_html
             elif printf '%s\n' "$listing" | grep -qx 'domains/'; then dir=domains/gcctvmspk.com/public_html
             else dir=.; fi
           fi
           echo "::notice::Uploading the website to FTP folder: $dir"
+
+          # One-time clean-up: an earlier run uploaded a copy into ./public_html inside the web root.
+          # Remove it only when it is that copy (it holds this site's blog/posts.json).
+          if [ "$dir" = "." ] && printf '%s\n' "$listing" | grep -qx 'public_html/'; then
+            if ftp 'cls public_html/blog/posts.json' >/dev/null; then
+              ftp 'rm -r public_html' >/dev/null && echo "::notice::Removed the stray public_html copy of the site."
+            fi
+          fi
 
           if ! out="$(ftp "mirror --reverse --no-perms --parallel=3 --exclude-glob .git* --exclude-glob .git*/ ./$SITE_DIR/ $dir/")"; then
             echo "::error::Upload failed: $(printf '%s' "$out" | tail -6 | tr '\n' ' ')"
