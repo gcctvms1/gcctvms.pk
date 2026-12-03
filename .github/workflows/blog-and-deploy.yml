@@ -99,19 +99,39 @@ jobs:
             echo "user=$user"
           } >> "$GITHUB_OUTPUT"
 
+      # Upload with lftp: retries dropped connections, finds the web folder on Hostinger
+      # and reports errors as annotations (secrets are masked by GitHub).
       - name: Upload website to Hostinger (FTP)
         if: env.HAS_FTP == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ steps.ftp.outputs.host }}
-          port: ${{ steps.ftp.outputs.port }}
-          username: ${{ steps.ftp.outputs.user }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftp' }}
-          local-dir: ./gcctvms.pk/
-          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
+        env:
+          FTP_HOST: ${{ steps.ftp.outputs.host }}
+          FTP_PORT: ${{ steps.ftp.outputs.port }}
+          FTP_USER: ${{ steps.ftp.outputs.user }}
+          FTP_PASS: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ vars.FTP_SERVER_DIR }}
+          FTP_TLS: ${{ vars.FTP_PROTOCOL == 'ftps' && 'yes' || 'no' }}
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null
+          settings="set ftp:ssl-allow $FTP_TLS; set ftp:passive-mode on; set ssl:verify-certificate no; set net:max-retries 4; set net:reconnect-interval-base 5; set net:timeout 30; set cmd:fail-exit yes"
+          ftp() { lftp -u "$FTP_USER","$FTP_PASS" -p "$FTP_PORT" "$FTP_HOST" -e "$settings; $1; bye" 2>&1; }
+
+          if ! listing="$(ftp 'cls -1F')"; then
+            echo "::error::FTP login or listing failed: $(printf '%s' "$listing" | tail -4 | tr '\n' ' ')"
+            exit 1
+          fi
+          echo "::notice::FTP top-level entries: $(printf '%s' "$listing" | tr '\n' ' ' | cut -c1-300)"
+
+          dir="${FTP_DIR%/}"
+          if [ -z "$dir" ]; then
+            if printf '%s\n' "$listing" | grep -qx 'public_html/'; then dir=public_html
+            elif printf '%s\n' "$listing" | grep -qx 'domains/'; then dir=domains/gcctvmspk.com/public_html
+            else dir=.; fi
+          fi
+          echo "::notice::Uploading the website to FTP folder: $dir"
+
+          if ! out="$(ftp "mirror --reverse --no-perms --parallel=3 --exclude-glob .git* --exclude-glob .git*/ ./$SITE_DIR/ $dir/")"; then
+            echo "::error::Upload failed: $(printf '%s' "$out" | tail -6 | tr '\n' ' ')"
+            exit 1
+          fi
+          echo "::notice::Upload finished."
 
