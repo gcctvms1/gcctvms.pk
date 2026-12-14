@@ -229,3 +229,66 @@ if (news) news.addEventListener('submit', e => {
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Pakistan festive calendar. The site switches to an occasion's theme by itself between its
+// dates (Pakistan time) and back to the normal look afterwards. The theme's styles and decorations
+// live in assets/css/festive.css and assets/js/festive.js and only load during an occasion.
+// Preview any theme with ?festival=<id> (for example ?festival=independence), or hide it with ?festival=off.
+(() => {
+  // Expected dates in Pakistan. These follow the moon, so the real day can shift by one;
+  // the windows below are wide enough to cover that. Before 2033, add the next years here.
+  const MOON = {
+    ramadan: ['2027-02-09', '2028-01-29', '2029-01-17', '2030-01-06', '2030-12-27', '2031-12-17', '2032-12-05'],
+    eidfitr: ['2027-03-10', '2028-02-27', '2029-02-15', '2030-02-05', '2031-01-25', '2032-01-15', '2033-01-04'],
+    eidadha: ['2027-05-17', '2028-05-06', '2029-04-25', '2030-04-14', '2031-04-03', '2032-03-23'],
+    milad: ['2027-08-15', '2028-08-04', '2029-07-25', '2030-07-14', '2031-07-03', '2032-06-21'],
+  };
+  const day = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
+  const today = new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10); // Pakistan date (UTC+5)
+  const y = +today.slice(0, 4), md = today.slice(5);
+
+  // Fixed dates, every year: [id, look, first day, last day]
+  const FIXED = [
+    ['christmas', 'christmas', '12-01', '12-22'],      // Christmas season
+    ['quaid', 'pakistan', '12-23', '12-27'],           // Quaid-e-Azam Day and Christmas, 25 Dec
+    ['newyear', 'newyear', '12-28', '12-31'],          // New Year's Day, 1 Jan
+    ['newyear', 'newyear', '01-01', '01-04'],
+    ['defence', 'defence', '09-04', '09-06'],          // Defence Day, 6 Sep
+    ['iqbal', 'iqbal', '11-07', '11-09'],              // Iqbal Day, 9 Nov
+  ];
+  const NATIONAL = [
+    ['pakistanday', 'pakistan', '03-20', '03-23'],     // Pakistan Day, 23 Mar
+    ['independence', 'pakistan', '08-01', '08-14'],    // Independence Day, 14 Aug
+  ];
+  const fixed = rows => rows.map(r => [r[0], r[1], `${y}-${r[2]}`, `${y}-${r[3]}`]);
+  // Later rows win where windows overlap: Eid beats Ramadan, the two national days beat everything
+  const rows = [
+    ...fixed(FIXED),
+    ...MOON.ramadan.map((d, i) => ['ramadan', 'ramadan', day(d, -2), day(MOON.eidfitr[i], -3)]),
+    ...MOON.milad.map(d => ['milad', 'eid', day(d, -2), day(d, 1)]),
+    ...MOON.eidadha.map(d => ['eidadha', 'eid', day(d, -4), day(d, 3)]),
+    ...MOON.eidfitr.map(d => ['eidfitr', 'eid', day(d, -2), day(d, 4)]),
+    ...fixed(NATIONAL),
+  ];
+
+  const force = new URLSearchParams(location.search).get('festival');
+  if (force === 'off') return;
+  const pick = force ? rows.find(r => r[0] === force) : rows.filter(r => today >= r[2] && today <= r[3]).pop();
+  if (!pick) return;
+
+  const root = document.documentElement;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = '/assets/css/festive.css?v=1';
+  // Switch colours and add decorations only once the styles are ready, so there's no half-styled moment
+  link.onload = () => {
+    root.dataset.fest = pick[0];
+    root.dataset.festLook = pick[1];
+    // The New Year greeting names the coming year
+    root.dataset.festYear = pick[0] === 'newyear' && md > '01-04' ? y + 1 : y;
+    const s = document.createElement('script');
+    s.src = '/assets/js/festive.js?v=1';
+    document.body.appendChild(s);
+  };
+  document.head.appendChild(link);
+})();
