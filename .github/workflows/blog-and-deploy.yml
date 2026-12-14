@@ -2,7 +2,9 @@ name: Build blog and deploy
 
 on:
   schedule:
-    - cron: '0 4 * * *'        # every day at 04:00 UTC = 09:00 Pakistan time
+    # Checks Contentful every 30 minutes. GitHub can start scheduled runs hours late, so one run a
+    # day is not reliable. A run that finds nothing new stops before the FTP upload.
+    - cron: '11,41 * * * *'
   workflow_dispatch:            # "Run workflow" button in the Actions tab
   repository_dispatch:
     types: [contentful-publish] # optional: instant rebuild from a Contentful webhook
@@ -17,6 +19,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  LIVE_URL: ${{ vars.LIVE_URL || 'https://gcctvmspk.com' }} # where the FTP upload is served
   SITE_DIR: gcctvms.pk                       # folder in this repo that holds the website
   SITE_URL: ${{ vars.SITE_URL || 'https://gcctvms.pk' }}
   HAS_CONTENTFUL: ${{ secrets.CONTENTFUL_SPACE_ID != '' && secrets.CONTENTFUL_DELIVERY_TOKEN != '' }}
@@ -67,11 +70,26 @@ jobs:
           git subtree split --prefix="$SITE_DIR" -b live
           git push origin live
 
+      # deploy.txt on the live site records which version was uploaded last. Scheduled runs upload only
+      # when it differs, so a failed upload is retried by the next run.
+      - name: Check whether the live site is up to date
+        id: live
+        run: |
+          want="$(git rev-parse "HEAD:$SITE_DIR")"
+          have="$(curl -fsSL -m 30 "$LIVE_URL/deploy.txt?t=$(date +%s)" | tr -d '[:space:]' | head -c 64 || true)"
+          echo "version=$want" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = schedule ] && [ "$want" = "$have" ]; then
+            echo "Live site is up to date; nothing to upload."
+            echo "upload=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "upload=true" >> "$GITHUB_OUTPUT"
+          fi
+
       # Accept the FTP address in any common form (ftp://host, host:21, host/path, extra spaces)
       # and check that it resolves before uploading.
       - name: Check FTP server address
         id: ftp
-        if: env.HAS_FTP == 'true'
+        if: env.HAS_FTP == 'true' && steps.live.outputs.upload == 'true'
         env:
           RAW_SERVER: ${{ secrets.FTP_SERVER }}
           RAW_USER: ${{ secrets.FTP_USERNAME }}
@@ -102,8 +120,9 @@ jobs:
       # Upload with lftp: retries dropped connections, finds the web folder on Hostinger
       # and reports errors as annotations (secrets are masked by GitHub).
       - name: Upload website to Hostinger (FTP)
-        if: env.HAS_FTP == 'true'
+        if: env.HAS_FTP == 'true' && steps.live.outputs.upload == 'true'
         env:
+          VERSION: ${{ steps.live.outputs.version }}
           FTP_HOST: ${{ steps.ftp.outputs.host }}
           FTP_PORT: ${{ steps.ftp.outputs.port }}
           FTP_USER: ${{ steps.ftp.outputs.user }}
@@ -143,5 +162,7 @@ jobs:
             echo "::error::Upload failed: $(printf '%s' "$out" | tail -6 | tr '\n' ' ')"
             exit 1
           fi
+          echo "$VERSION" > deploy.txt
+          ftp "put -O $dir deploy.txt" >/dev/null || echo "::warning::Could not save deploy.txt; the next run will upload again."
           echo "::notice::Upload finished."
 

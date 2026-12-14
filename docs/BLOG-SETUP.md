@@ -1,13 +1,13 @@
 # Blog setup (Contentful → gcctvms.pk/blog)
 
-Posts are written in Contentful. Every day at **09:00 Pakistan time** a GitHub Action
+Posts are written in Contentful. Every **30 minutes** a GitHub Action
 (`.github/workflows/blog-and-deploy.yml`) runs `scripts/build-blog.mjs`, which turns every
 post whose **Publish Date** has arrived into a static page under `gcctvms.pk/blog/`,
 commits the result, and publishes the website folder to the `live` branch, which Hostinger
 deploys through its Git integration.
 
-To post daily, write posts ahead and give each one a future Publish Date. Each morning's
-build publishes the ones that are due.
+To post daily, write posts ahead and give each one a future Publish Date. The next
+check after that time publishes it. A post must be **Published** in Contentful; drafts are not read.
 
 ## Content model
 
@@ -21,7 +21,7 @@ build publishes the ones that are due.
 | Excerpt | `excerpt` | Short text | No | Summary on the listing card |
 | Cover Image | `coverImage` | Media | Yes | Top of the post and the listing card (1200x675 works best) |
 | Cover Image Alt Text | `coverImageAltText` | Short text | No | Image description for accessibility and SEO |
-| Publish Date | `publishDate` | Date & time | Yes | Post goes live at the first daily build after this time |
+| Publish Date | `publishDate` | Date & time | Yes | Post goes live at the first check after this time |
 | Author | `author` | Short text | No | Defaults to "GCCTVMS Editorial Team" |
 | Category | `category` | Short text | No | Label above the title and on the card (defaults to "Security Insights") |
 | Read Time | `readTime` (or `readTimeMinutes`) | Integer | No | Minutes; calculated from the body when empty |
@@ -81,13 +81,14 @@ From then on, every run of the workflow updates `live` and Hostinger deploys it 
 | Name | Default | Use |
 |---|---|---|
 | `SITE_URL` | `https://gcctvms.pk` | Domain used in canonical links, sitemap and structured data. |
+| `LIVE_URL` | `https://gcctvmspk.com` | Where the FTP upload is served; used to check whether an upload is needed. |
 | `CONTENTFUL_ENVIRONMENT` | `master` | Contentful environment. |
 | `CONTENT_TYPE_ID` | `blogPk` | API identifier of the Blog Post content type, if yours is different. |
 | `USE_FTP` | on when FTP secrets exist | Uploads the site over FTP using the `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` secrets (optional `FTP_SERVER_DIR`, default `public_html/`, and `FTP_PROTOCOL`). Set to `false` to turn it off. |
 
 ## Running it
 
-- Daily: automatic at 04:00 UTC (09:00 PKT).
+- Automatic: every 30 minutes (GitHub can start scheduled runs late). It uploads only when something changed.
 - Now: GitHub → Actions → "Build blog and deploy" → Run workflow.
 - Any push to `main` also rebuilds the blog and updates the `live` branch.
 - Optional instant publishing: add a Contentful webhook (Settings → Webhooks) on Entry publish/unpublish that POSTs to

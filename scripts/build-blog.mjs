@@ -64,7 +64,7 @@ async function fetchAll() {
   for (let skip = 0; ; skip += 100) {
     const q = new URLSearchParams({
       content_type: CONTENT_TYPE, include: '2', limit: '100', skip: String(skip),
-      order: '-fields.publishDate', 'fields.publishDate[lte]': new Date().toISOString(),
+      order: '-fields.publishDate',
     });
     const res = await fetch(`https://cdn.contentful.com/spaces/${space}/environments/${envId}/entries?${q}`, { headers: { Authorization: `Bearer ${token}` } });
     if (!res.ok) fail(`Contentful returned ${res.status}: ${(await res.text()).slice(0, 300)}`);
@@ -139,6 +139,7 @@ function normalise(data) {
   const now = Date.now();
   const seen = new Set();
   const posts = [];
+  const waiting = []; // published in Contentful, Publish Date still ahead
   const str = v => (typeof v === 'string' ? v.trim() : '');
   // FAQs: "References, many" to FAQ entries (question + answer). The answer may be Long text or Rich text.
   const readFaqs = list => (Array.isArray(list) ? list : []).map(item => {
@@ -159,9 +160,12 @@ function normalise(data) {
     const f = e.fields || {};
     const title = str(f.title);
     const slug = slugify(f.slug || title);
-    if (!title || !slug || !f.publishDate || !f.body) { console.warn(`skip ${e.sys.id}: missing title, slug, publishDate or body`); continue; }
-    if (new Date(f.publishDate).getTime() > now) continue;
-    if (seen.has(slug)) { console.warn(`skip ${e.sys.id}: duplicate slug "${slug}"`); continue; }
+    // Say why a post published in Contentful is not on the site (shown on the GitHub run page)
+    const missing = [!title && 'Title', !slug && 'Slug', !f.publishDate && 'Publish Date', !f.body && 'Body'].filter(Boolean);
+    const label = `"${(slug || title || e.sys.id).replace(/\s+/g, ' ')}"`;
+    if (missing.length) { console.log(`::warning::Post ${label} was skipped: ${missing.join(', ')} is empty.`); continue; }
+    if (new Date(f.publishDate).getTime() > now) { waiting.push(f.publishDate); continue; }
+    if (seen.has(slug)) { console.log(`::warning::Post ${label} was skipped: another post already uses this slug.`); continue; }
     seen.add(slug);
     const img = assets.get((f.coverImage || f.featuredImage)?.sys?.id);
     const words = rt.text(f.body).split(/\s+/).filter(Boolean).length;
@@ -191,6 +195,7 @@ function normalise(data) {
       faqs: readFaqs(f.faqs || f.faQs),
     });
   }
+  if (waiting.length) console.log(`::notice::${waiting.length} post(s) are waiting for their Publish Date; the next is due ${isoPk(waiting.sort((a, b) => new Date(a) - new Date(b))[0])}.`);
   posts.sort((a, b) => new Date(b.publishDate) - new Date(a.publishDate));
   return posts;
 }
@@ -342,7 +347,7 @@ const writeFile = (file, content) => { fs.mkdirSync(path.dirname(file), { recurs
   if (!LIST_RE.test(template)) fail('blog/index.html is missing the <!-- BLOG:LIST:START --> / <!-- BLOG:LIST:END --> markers.');
 
   const posts = normalise(await fetchAll());
-  console.log(`build-blog: ${posts.length} published post(s)`);
+  console.log(`::notice::Contentful: ${posts.length} post(s) live on the blog.`);
 
   // Remove pages for posts that were deleted or unpublished in Contentful.
   const previous = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : { slugs: [], pages: 1 };

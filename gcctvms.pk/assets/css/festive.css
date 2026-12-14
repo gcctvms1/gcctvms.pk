@@ -1,0 +1,550 @@
+/* Pakistan festival themes. main.js loads this file only during an occasion and sets
+   <html data-fest="..." data-fest-look="...">. Each look sets the colours below; the rules
+   after them re-colour the whole site with those colours. */
+
+/* ---------- Palettes ---------- */
+html[data-fest-look=christmas] {
+  --purple: #B3122E; --purple-deep: #0A2A1F; --plum: #8E1226; --violet: #D62839; --navy: #0E3B2C; --blue: #0E5A3C;
+  --line: #E8DED4; --soft: #FBF6F0; --f-tint: #FBECEA; --f-on-dark: #E4EEE7;
+  --f-a: #F3D27A; --f-b: #E5383B; --f-c: #3FA34D; --f-lantern: #D62839;
+  --f-banner: linear-gradient(90deg, #0A2A1F 0%, #0E5A3C 35%, #B3122E 75%, #C81F33 100%)
+}
+
+html[data-fest-look=newyear] {
+  --purple: #2E4CC9; --purple-deep: #070E26; --plum: #24399A; --violet: #5470F0; --navy: #0B1638; --blue: #6A3FC9;
+  --line: #DFE4F2; --soft: #F4F6FC; --f-tint: #EAEEFC; --f-on-dark: #DCE3F7;
+  --f-a: #F4C542; --f-b: #FF5FA2; --f-c: #4FC3F7; --f-lantern: #F4C542;
+  --f-banner: linear-gradient(90deg, #070E26 0%, #1F3A93 45%, #6A3FC9 100%)
+}
+
+/* Pakistan Day, Independence Day, Quaid-e-Azam Day: flag green and white */
+html[data-fest-look=pakistan] {
+  --purple: #05683A; --purple-deep: #01250F; --plum: #01411C; --violet: #1B9A59; --navy: #01411C; --blue: #0B7A45;
+  --line: #D6E8DC; --soft: #F2F9F4; --f-tint: #E4F3E9; --f-on-dark: #D9EFE1;
+  --f-a: #FFFFFF; --f-b: #3CCB7F; --f-c: #B9F0CF; --f-lantern: #FFFFFF;
+  --f-banner: linear-gradient(90deg, #01250F 0%, #01411C 35%, #05683A 75%, #0B7A45 100%)
+}
+
+/* Eid al-Fitr, Eid al-Adha, Eid Milad-un-Nabi: emerald and gold */
+html[data-fest-look=eid] {
+  --purple: #0E7A4B; --purple-deep: #05291B; --plum: #0A5C39; --violet: #B8912B; --navy: #0A4A31; --blue: #14805A;
+  --line: #E2E4CF; --soft: #F6F9F1; --f-tint: #EEF4E2; --f-on-dark: #DDEEE3;
+  --f-a: #E9CB6C; --f-b: #2BB673; --f-c: #F6E7A8; --f-lantern: #E9CB6C;
+  --f-banner: linear-gradient(90deg, #05291B 0%, #0A4A31 35%, #0E7A4B 70%, #8A6D18 100%)
+}
+
+/* Ramadan: night blue and lantern gold */
+html[data-fest-look=ramadan] {
+  --purple: #1D4E89; --purple-deep: #081A33; --plum: #173C6B; --violet: #C2912E; --navy: #0F2D54; --blue: #0F766E;
+  --line: #DDE4EC; --soft: #F4F7FB; --f-tint: #E8EFF8; --f-on-dark: #D9E5F3;
+  --f-a: #F2C14E; --f-b: #E07A3F; --f-c: #FCE2A0; --f-lantern: #E07A3F;
+  --f-banner: linear-gradient(90deg, #081A33 0%, #0F2D54 40%, #0F5F63 75%, #8A6216 100%)
+}
+
+/* Defence Day: olive */
+html[data-fest-look=defence] {
+  --purple: #4B5D2A; --purple-deep: #1A2210; --plum: #3C4B22; --violet: #7F9747; --navy: #2E3A1A; --blue: #01411C;
+  --line: #E0E4D2; --soft: #F6F8F0; --f-tint: #ECF0DF; --f-on-dark: #E2E8D2;
+  --f-a: #E8E3B5; --f-b: #A9C46C; --f-c: #FFFFFF; --f-lantern: #E8E3B5;
+  --f-banner: linear-gradient(90deg, #1A2210 0%, #3C4B22 45%, #01411C 100%)
+}
+
+/* Iqbal Day: ink blue and parchment */
+html[data-fest-look=iqbal] {
+  --purple: #27467A; --purple-deep: #0C1730; --plum: #1F3860; --violet: #B48A3C; --navy: #162B50; --blue: #01411C;
+  --line: #E6E0D2; --soft: #FAF7F0; --f-tint: #F3EDDF; --f-on-dark: #E3E7F0;
+  --f-a: #E9CF94; --f-b: #B48A3C; --f-c: #F7EBCB; --f-lantern: #E9CF94;
+  --f-banner: linear-gradient(90deg, #0C1730 0%, #27467A 45%, #01411C 100%)
+}
+
+html[data-fest] {
+  --shadow: 0 18px 44px -18px color-mix(in srgb, var(--purple-deep) 45%, transparent);
+  --f-glow: color-mix(in srgb, var(--violet) 45%, transparent)
+}
+
+/* ---------- Re-colour the parts whose purples are fixed in style.css ---------- */
+html[data-fest] .btn--primary,
+html[data-fest] .tabs button[aria-selected="true"] { border-color: var(--purple) }
+html[data-fest] .quote-form .btn--primary,
+html[data-fest] .article-cta .btn { border-color: #fff }
+html[data-fest] .btn--primary:hover { box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--purple) 75%, transparent) }
+html[data-fest] .btn--white:hover,
+html[data-fest] .quote-form .btn--primary:hover { box-shadow: 0 0 0 4px var(--f-glow) }
+html[data-fest] .btn--outline:hover { background: color-mix(in srgb, var(--violet) 20%, transparent) }
+html[data-fest] .btn--ghost:hover { background: var(--f-tint) }
+html[data-fest] .btn-call {
+  background: linear-gradient(100deg, var(--purple) 0%, var(--plum) 60%, var(--blue) 100%);
+  box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--purple) 80%, transparent)
+}
+
+html[data-fest] .topbar a:hover,
+html[data-fest] .footer a:hover { color: var(--f-c) }
+html[data-fest] .header { background: color-mix(in srgb, var(--soft) 55%, #fff) }
+html[data-fest] .nav__link:hover { background: color-mix(in srgb, var(--purple) 7%, transparent) }
+html[data-fest] .nav__link.is-active,
+html[data-fest] .submenu a:hover { background: var(--f-tint) }
+
+html[data-fest] .dock__panel {
+  background: color-mix(in srgb, var(--purple-deep) 88%, transparent);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--purple-deep) 45%, transparent), inset 0 1px 0 rgba(255, 255, 255, .18)
+}
+html[data-fest] .dock__panel::after { background: linear-gradient(165deg, var(--purple) 0%, var(--purple-deep) 100%) }
+html[data-fest] .dock__panel::before { background: linear-gradient(90deg, var(--f-b), var(--f-a)); box-shadow: 0 0 10px var(--f-a) }
+
+html[data-fest] .hero__kicker,
+html[data-fest] .footer__contact .ic,
+html[data-fest] .ticker span::after { color: var(--f-c) }
+html[data-fest-look=christmas] .hero__kicker { color: var(--f-a) }
+html[data-fest] .hero__note,
+html[data-fest] .why__lead,
+html[data-fest] .feature p,
+html[data-fest] .stats small,
+html[data-fest] .story__year small,
+html[data-fest] .story__founder small,
+html[data-fest] .contact-list small,
+html[data-fest] .compare__col--on small,
+html[data-fest] .quote small,
+html[data-fest] .quote blockquote,
+html[data-fest] .cta p,
+html[data-fest] .newsletter p,
+html[data-fest] .footer p,
+html[data-fest] .page-hero .lead,
+html[data-fest] .post-meta,
+html[data-fest] .crumbs,
+html[data-fest] .crumbs a,
+html[data-fest] .article-cta { color: var(--f-on-dark) }
+html[data-fest] .card:hover { color: var(--f-on-dark) }
+
+html[data-fest] .info-card,
+html[data-fest] .stats div,
+html[data-fest] .feature,
+html[data-fest] .story__year,
+html[data-fest] .story__founder {
+  border-color: var(--violet);
+  background: color-mix(in srgb, var(--purple-deep) 78%, transparent);
+  box-shadow: 0 0 24px -8px var(--f-glow)
+}
+html[data-fest] .info-card:hover,
+html[data-fest] .feature:hover { box-shadow: 0 0 34px -6px var(--violet) }
+html[data-fest] .why__img,
+html[data-fest] .trust-strip { border-color: var(--f-glow) }
+html[data-fest] .why::before,
+html[data-fest] .cta::after { background: radial-gradient(circle, color-mix(in srgb, var(--violet) 40%, transparent), transparent 64%) }
+html[data-fest] .story__year strong {
+  background: linear-gradient(90deg, #fff, var(--f-c));
+  -webkit-background-clip: text;
+  background-clip: text
+}
+
+html[data-fest] .page-hero {
+  background:
+    radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--violet) 40%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--purple-deep) 0%, #050505 100%)
+}
+html[data-fest] .frame { background: linear-gradient(160deg, var(--purple) 0%, var(--purple-deep) 100%) }
+html[data-fest] .cta { box-shadow: 0 24px 50px -22px color-mix(in srgb, var(--purple) 70%, transparent) }
+html[data-fest] .accordion details.is-active { box-shadow: 0 10px 28px -18px color-mix(in srgb, var(--purple) 50%, transparent) }
+html[data-fest] .country-card.is-current { background: linear-gradient(180deg, #fff, var(--f-tint)) }
+html[data-fest] .country-card__domain,
+html[data-fest] .post__cat { color: var(--purple); background: var(--f-tint) }
+html[data-fest] .svc-row__num { color: color-mix(in srgb, var(--purple) 30%, #fff) }
+html[data-fest] .post:hover { border-color: color-mix(in srgb, var(--purple) 25%, #fff) }
+html[data-fest] .empty-state { border-color: color-mix(in srgb, var(--purple) 25%, #fff) }
+
+html[data-fest] .footer {
+  background:
+    radial-gradient(ellipse 60% 80% at 75% 20%, color-mix(in srgb, var(--violet) 30%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--purple) 0%, color-mix(in srgb, var(--purple) 35%, var(--purple-deep)) 60%, var(--purple-deep) 100%)
+}
+
+
+html[data-fest] .compare__col--on { box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--purple) 80%, transparent) }
+
+/* Tint the purple globe photo with the theme colour */
+.fest-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--violet);
+  mix-blend-mode: color
+}
+html[data-fest] .page-hero::after { filter: grayscale(1) }
+
+/* ---------- Decorations (added by festive.js) ---------- */
+.fa { fill: var(--f-a) } .fb { fill: var(--f-b) } .fc { fill: var(--f-c) }
+.fp { fill: var(--purple) } .fn { fill: var(--navy) } .fl { fill: var(--f-lantern) } .fw { fill: #fff }
+.sa { stroke: var(--f-a) } .sb { stroke: var(--f-b) } .sc { stroke: var(--f-c) } .sw { stroke: #fff }
+
+/* Greeting strip */
+.fest-banner {
+  position: relative;
+  z-index: 61;
+  color: #fff;
+  background: var(--f-banner);
+  background-size: 200% 100%;
+  animation: fest-slide 14s linear infinite alternate;
+  font-weight: 600;
+  font-size: .92rem;
+  line-height: 1.35;
+  text-align: center
+}
+
+.fest-banner .fest-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 48px;
+  position: relative
+}
+
+.fest-ico {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  overflow: visible
+}
+
+.fest-x {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer
+}
+
+.fest-x:hover,
+.fest-x:focus-visible {
+  background: rgba(255, 255, 255, .32)
+}
+
+.fest-x:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px
+}
+
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fest-flicker 1.4s ease-in-out infinite alternate
+}
+
+.glow {
+  animation: fest-glow 1.4s ease-in-out infinite alternate
+}
+
+/* String of lights under the header */
+.fest-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -17px;
+  height: 20px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='20'%3E%3Cpath d='M0 2Q23 18 46 2' fill='none' stroke='%23553322' stroke-opacity='.5' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x
+}
+
+.fest-lights i {
+  position: absolute;
+  inset: 0;
+  background-size: 138px 20px;
+  background-repeat: repeat-x;
+  animation: fest-twinkle 2.4s ease-in-out infinite alternate
+}
+
+.fest-lights i:nth-child(1) {
+  background-image: radial-gradient(circle at 23px 11px, #fff 0 1.5px, var(--f-a) 3px, color-mix(in srgb, var(--f-a) 45%, transparent) 5px, transparent 9px)
+}
+
+.fest-lights i:nth-child(2) {
+  background-image: radial-gradient(circle at 69px 11px, #fff 0 1.5px, var(--f-b) 3px, color-mix(in srgb, var(--f-b) 40%, transparent) 5px, transparent 9px);
+  animation-delay: .8s
+}
+
+.fest-lights i:nth-child(3) {
+  background-image: radial-gradient(circle at 115px 11px, #fff 0 1.5px, var(--f-c) 3px, color-mix(in srgb, var(--f-c) 40%, transparent) 5px, transparent 9px);
+  animation-delay: 1.6s
+}
+
+/* Hero decorations */
+.page-hero {
+  position: relative
+}
+
+.fest-hero {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(600px 380px at 85% 100%, color-mix(in srgb, var(--f-c) 22%, transparent), transparent 70%),
+    radial-gradient(420px 300px at 8% 0%, color-mix(in srgb, var(--f-b) 16%, transparent), transparent 70%)
+}
+
+.fest-motif {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  right: -130px;
+  bottom: -150px;
+  opacity: .45;
+  animation: fest-spin 90s linear infinite
+}
+
+.fest-motif.small {
+  width: 200px;
+  height: 200px;
+  right: auto;
+  left: -70px;
+  top: -70px;
+  bottom: auto;
+  opacity: .22;
+  animation-direction: reverse
+}
+
+.fest-motif.still {
+  animation: none
+}
+
+/* Hanging ornaments (lanterns, ketupat, baubles, stars) */
+.fest-hang {
+  position: absolute;
+  top: 0;
+  width: 56px;
+  transform-origin: 50% 0;
+  animation: fest-swing 4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .35))
+}
+
+.fest-hang svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible
+}
+
+/* Particles */
+.fest-p {
+  position: absolute;
+  opacity: 0;
+  animation: fest-rise linear infinite
+}
+
+.fest-p.spark {
+  bottom: -10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--f-a);
+  box-shadow: 0 0 10px 3px color-mix(in srgb, var(--f-a) 70%, transparent)
+}
+
+.fest-p.snow,
+.fest-p.petal,
+.fest-p.confetti,
+.fest-p.star {
+  top: -20px;
+  animation-name: fest-fall
+}
+
+.fest-p.snow {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, .8)
+}
+
+.fest-p.petal {
+  width: 11px;
+  height: 7px;
+  border-radius: 80% 0 80% 0;
+  background: #ff9fb4
+}
+
+.fest-p.confetti {
+  width: 7px;
+  height: 11px;
+  border-radius: 1px;
+  background: var(--f-a)
+}
+
+.fest-p.confetti:nth-child(3n) { background: var(--f-b) }
+.fest-p.confetti:nth-child(3n+1) { background: var(--f-c) }
+
+.fest-p.star {
+  width: 10px;
+  height: 10px;
+  background: var(--f-a);
+  clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%)
+}
+
+/* ---------- Animations ---------- */
+@keyframes fest-slide { to { background-position: 100% 0 } }
+@keyframes fest-flicker { from { transform: scale(1, 1) rotate(-3deg) } to { transform: scale(.88, 1.1) rotate(3deg) } }
+@keyframes fest-glow { from { opacity: .45 } to { opacity: .85 } }
+@keyframes fest-twinkle { from { opacity: .45 } to { opacity: 1 } }
+@keyframes fest-spin { to { transform: rotate(360deg) } }
+@keyframes fest-swing { from { transform: rotate(-5deg) } to { transform: rotate(5deg) } }
+
+@keyframes fest-rise {
+  0% { transform: translateY(0) scale(.6); opacity: 0 }
+  15% { opacity: .9 }
+  100% { transform: translateY(-520px) scale(1); opacity: 0 }
+}
+
+@keyframes fest-fall {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0 }
+  10% { opacity: .95 }
+  100% { transform: translate(40px, 640px) rotate(320deg); opacity: 0 }
+}
+
+@media (max-width:640px) {
+  .fest-banner { font-size: .82rem }
+  .fest-banner .fest-wrap { gap: 8px; padding: 6px 44px 6px 12px }
+  .fest-ico.end { display: none }
+  .fest-motif { width: 280px; height: 280px; right: -100px; bottom: -100px }
+  .fest-motif.small,
+  .fest-p:nth-child(n+9),
+  .fest-hang.side { display: none }
+  .fest-hang { width: 42px }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .fest-banner, .flame, .glow, .fest-lights i, .fest-motif, .fest-hang { animation: none }
+  .fest-p { display: none }
+}
+
+/* ---------- Greeting strip layout: icon, greetings in English and Urdu, then info ---------- */
+.fest-banner::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: linear-gradient(180deg, var(--f-b) 0 50%, var(--f-a) 50% 100%)
+}
+
+.fest-banner .fest-wrap {
+  padding: 10px 48px 6px
+}
+
+.fest-row {
+  min-width: 0;
+  overflow: hidden
+}
+
+.fest-track {
+  display: flex
+}
+
+.fest-group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex: none
+}
+
+.fest-dup {
+  display: none
+}
+
+.fest-greet {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap
+}
+
+.fest-greet i {
+  font-style: normal;
+  opacity: .7
+}
+
+.fest-greet .fest-ico {
+  width: 24px;
+  height: 24px;
+  margin-right: 2px
+}
+
+.fest-info {
+  white-space: nowrap;
+  color: #fff;
+  opacity: .95
+}
+
+a.fest-info:hover,
+a.fest-info:focus-visible {
+  text-decoration: underline;
+  color: #fff
+}
+
+@media (max-width:1180px) {
+  .fest-group > span.fest-info {
+    display: none
+  }
+}
+
+/* Narrower screens: the row scrolls slowly like a ticker */
+@media (max-width:900px) {
+  .fest-banner .fest-wrap {
+    justify-content: flex-start;
+    padding: 10px 46px 6px 0
+  }
+
+  .fest-row {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent)
+  }
+
+  .fest-track {
+    width: max-content;
+    animation: fest-ticker 32s linear infinite
+  }
+
+  .fest-banner:hover .fest-track,
+  .fest-banner:focus-within .fest-track {
+    animation-play-state: paused
+  }
+
+  .fest-dup {
+    display: flex
+  }
+
+  .fest-group {
+    padding-left: 18px;
+    padding-right: 28px
+  }
+
+  .fest-group > span.fest-info {
+    display: inline
+  }
+}
+
+@keyframes fest-ticker {
+  to {
+    transform: translateX(-50%)
+  }
+}
+
+@media (max-width:900px) and (prefers-reduced-motion:reduce) {
+  .fest-track { animation: none; width: auto }
+  .fest-dup, .fest-group > .fest-info { display: none !important }
+  .fest-greet { white-space: normal; flex-wrap: wrap }
+}
+
+/* Urdu greetings need a little more height than Latin text */
+.fest-greet [lang=ur] {
+  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Segoe UI", Tahoma, sans-serif;
+  line-height: 1.6
+}
