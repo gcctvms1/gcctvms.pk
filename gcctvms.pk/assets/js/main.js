@@ -278,7 +278,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   const root = document.documentElement;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = '/assets/css/festive.css?v=2';
+  link.href = '/assets/css/festive.css?v=3';
   // Switch colours and add decorations only once the styles are ready, so there's no half-styled moment
   link.onload = () => {
     root.dataset.fest = pick[0];
@@ -286,7 +286,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     // The New Year greeting names the coming year
     root.dataset.festYear = pick[0] === 'newyear' && md > '01-04' ? y + 1 : y;
     const s = document.createElement('script');
-    s.src = '/assets/js/festive.js?v=2';
+    s.src = '/assets/js/festive.js?v=3';
     document.body.appendChild(s);
   };
   document.head.appendChild(link);

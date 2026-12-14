@@ -172,6 +172,8 @@ html[data-fest] .compare__col--on { box-shadow: 0 14px 30px -18px color-mix(in s
 html[data-fest] .page-hero::after { filter: grayscale(1) }
 /* Quaid-e-Azam Day: green globe and hero, so the gold stays an accent */
 html[data-fest-look=quaid] .fest-hero::before { background: #1F8A57 }
+html[data-fest-look=quaid] .page-hero .fest-hero { z-index: 1 }  /* tomb in front of the globe */
+html[data-fest-look=quaid] .page-hero .fest-hero::before { display: none }
 html[data-fest-look=quaid] .page-hero {
   background:
     radial-gradient(circle at 85% 20%, rgba(31, 138, 87, .4), transparent 55%),
@@ -321,10 +323,10 @@ html[data-fest-look=quaid] .page-hero {
 
 .fest-motif.mazar {
   width: 372px;
-  height: 279px;
+  height: 300px;
   right: 2%;
-  bottom: -12px;
-  opacity: .88;
+  bottom: -14px;
+  opacity: .96;
   animation: none
 }
 
@@ -430,7 +432,7 @@ html[data-fest-look=quaid] .page-hero {
   .fest-banner .fest-wrap { gap: 8px; padding: 6px 44px 6px 12px }
   .fest-ico.end { display: none }
   .fest-motif { width: 280px; height: 280px; right: -100px; bottom: -100px }
-  .fest-motif.mazar { width: 260px; height: 195px; right: -30px; bottom: -8px; opacity: .3 }
+  .fest-motif.mazar { width: 260px; height: 210px; right: -30px; bottom: -8px; opacity: .35 }
   .fest-motif.small,
   .fest-p:nth-child(n+9),
   .fest-hang.side { display: none }
