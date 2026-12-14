@@ -55,21 +55,47 @@
           return '<path d="M' + (x - 7) + ' 60V-14H' + (x + 7) + 'V60ZM' + (x - 10) + '-14H' + (x + 10) + 'V-20H' + (x - 10) + 'ZM' + (x - 7) + '-22Q' + x + '-32 ' + x + '-46Q' + x + '-32 ' + (x + 7) + '-22Z" class="fc"/>';
         }).join('') + '<path d="M-78 62H78" class="sa" stroke-width="4" stroke-linecap="round"/>', 'fest-motif still');
     },
-    // Mazar-e-Quaid, Karachi: white marble dome, sloping walls and tall pointed arch on its terrace
+    // Mazar-e-Quaid, Karachi, seen corner-on as in photographs: the great plain dome on its drum with
+    // lattice windows, sloping marble walls with raised corners, and tall arches with copper grilles
     mazar: function () {
-      return svg('0 0 400 300',
-        '<circle cx="200" cy="130" r="128" fill="none" class="sa" stroke-width="1.5" stroke-dasharray="2 7"/>' +
-        '<path d="M200 22V42" class="sa" stroke-width="3" stroke-linecap="round"/><circle cx="200" cy="20" r="4" class="fa"/>' +
-        '<path d="M128 118C124 70 160 42 200 40C240 42 276 70 272 118Z" class="fw"/>' +
-        '<path d="M200 40C240 42 276 70 272 118H232C238 84 222 54 200 40Z" class="fp" opacity=".16"/>' +
-        '<path d="M112 118H288L308 250H92Z" class="fw"/>' +
-        '<path d="M264 118H288L308 250H276Z" class="fp" opacity=".16"/>' +
-        '<path d="M110 128H290" class="sa" stroke-width="3"/>' +
-        '<path d="M160 250V188C160 162 184 152 200 138C216 152 240 162 240 188V250" class="fp"/>' +
-        '<path d="M160 250V188C160 162 184 152 200 138C216 152 240 162 240 188V250" fill="none" class="sa" stroke-width="3"/>' +
-        '<path d="M178 250V202C178 188 191 182 200 173C209 182 222 188 222 202V250Z" class="fa" opacity=".85"/>' +
-        '<path d="M60 250H340V262H60ZM36 264H364V276H36ZM12 278H388V292H12Z" class="fw"/>' +
-        '<path d="M60 263H340M36 277H364" class="sa" stroke-width="2"/>', 'fest-motif mazar');
+      var rows = '', i, t;
+      for (i = 1; i < 17; i++) { // courses of marble, running to each side from the near corner
+        t = i / 17;
+        rows += 'M' + (134 - 34 * t).toFixed(0) + ' ' + (428 + 277 * t).toFixed(0) + 'L484 ' + (412 + 363 * t).toFixed(0) +
+          'L' + (836 + 26 * t).toFixed(0) + ' ' + (430 + 270 * t).toFixed(0);
+      }
+      var win = [[302, 384], [327, 381], [356, 379], [612, 379], [641, 381], [665, 384]].map(function (w) {
+        return '<path d="M' + (w[0] - 9) + ' ' + (w[1] + 24) + 'V' + (w[1] - 10) + 'a9 13 0 0 1 18 0V' + (w[1] + 24) + 'Z" fill="#8d6a35"/>' +
+          '<path d="M' + (w[0] - 9) + ' ' + (w[1] + 2) + 'h18M' + (w[0] - 9) + ' ' + (w[1] + 13) + 'h18M' + w[0] + ' ' + (w[1] - 22) + 'v46" stroke="#f3e2b4" stroke-width="2"/>';
+      }).join('');
+      var left = 'M296 533C268 575 246 655 240 730L338 749C334 660 322 575 296 533Z';
+      var right = 'M670 533C646 575 634 660 630 746L724 727C718 655 698 575 670 533Z';
+      function grad(id, x2, y2, a, b, c) {
+        return '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + x2 + '" y2="' + y2 + '"><stop offset="0" stop-color="' + a +
+          '"/><stop offset=".55" stop-color="' + b + '"/><stop offset="1" stop-color="' + c + '"/></linearGradient>';
+      }
+      return svg('0 90 968 780',
+        '<defs>' + grad('mzDome', 1, .35, '#fffdf6', '#efe8d8', '#a9a898') + grad('mzL', 0, 1, '#f4eee0', '#fbf6ea', '#fff3cf') +
+        grad('mzR', 0, 1, '#c3bfae', '#d2ccb8', '#e8d8a8') + grad('mzC', 0, 1, '#5a1d16', '#8f3a27', '#d98a45') + '</defs>' +
+        // Terrace
+        '<path d="M0 742L484 846L968 738L484 660Z" fill="#ece5d3"/><path d="M0 742L484 846L968 738V880H0Z" fill="#b9b5a3"/><path d="M0 742L484 846V880H0Z" fill="#e2dccb"/>' +
+        '<path d="M48 712L484 806L920 708L484 640Z" fill="#f6f0e0"/>' +
+        '<path d="M48 712L484 806V826L48 730Z" fill="#ded7c4"/><path d="M484 806L920 708V726L484 826Z" fill="#aba793"/>' +
+        // Drum and dome
+        '<path d="M485 138V106" stroke="#e3c36b" stroke-width="4"/>' +
+        '<path d="M265 316L300 285H670L704 316V430H265Z" fill="url(#mzDome)"/>' + win +
+        '<path d="M267 318C268 215 365 136 485 136C605 136 702 215 702 318Q485 286 267 318Z" fill="url(#mzDome)"/>' +
+        '<path d="M267 318Q485 286 702 318" fill="none" stroke="#8f8a76" stroke-width="3.5"/>' +
+        '<path d="M290 245Q485 212 680 245M337 190Q485 164 633 190" fill="none" stroke="#8f8a76" stroke-width="1.5" opacity=".45"/>' +
+        // Walls with raised corners
+        '<path d="M135 392L209 390V428L403 414V375L484 367V775L100 705Z" fill="url(#mzL)"/>' +
+        '<path d="M484 367L566 375V414L762 430V392L835 397L862 700L484 775Z" fill="url(#mzR)"/>' +
+        '<path d="' + rows + '" fill="none" stroke="#7d7763" stroke-width="2" stroke-dasharray="26 3" opacity=".38"/>' +
+        '<path d="M484 367V775" stroke="#8f8a76" stroke-width="2.5"/>' +
+        // Arches with copper grilles
+        '<path d="' + left + right + '" fill="url(#mzC)" stroke="#fffaf0" stroke-width="9" stroke-linejoin="round"/>' +
+        '<path d="M271 590V733M296 545V738M318 590V742M256 640L329 645M248 690L333 700M650 590V740M672 545V737M696 590V731M638 645L710 640M633 700L718 690" stroke="#e9b36a" stroke-width="2.5" opacity=".7"/>',
+        'fest-motif mazar');
     },
     // Hanging ornaments: a string from the top, then the ornament
     lantern: function (len) {
