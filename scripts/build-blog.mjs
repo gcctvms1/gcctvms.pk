@@ -18,7 +18,7 @@
 //   CONTENTFUL_ENVIRONMENT     default "master"
 //   CONTENT_TYPE_ID            default "blogPk" (the Pakistan blog type in the shared GCCTVMS space)
 //   SITE_DIR                   default "." (folder that holds index.html and blog/)
-//   SITE_URL                   default "https://gcctvms.pk"
+//   SITE_URL                   default "https://gcctvmspk.com"
 //   POSTS_PER_PAGE             default 12
 //   NOINDEX_BELOW              keep the blog index out of search until this many posts are live (default 3)
 //
@@ -29,7 +29,7 @@ import path from 'node:path';
 
 const env = process.env;
 const SITE_DIR = path.resolve(env.SITE_DIR || '.');
-const SITE_URL = (env.SITE_URL || 'https://gcctvms.pk').replace(/\/$/, '');
+const SITE_URL = (env.SITE_URL || 'https://gcctvmspk.com').replace(/\/$/, '');
 const CONTENT_TYPE = env.CONTENT_TYPE_ID || 'blogPk';
 const PER_PAGE = Number(env.POSTS_PER_PAGE || 12);
 const NOINDEX_BELOW = Number(env.NOINDEX_BELOW || 3);

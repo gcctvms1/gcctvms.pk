@@ -249,8 +249,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
   // Fixed dates, every year: [id, look, first day, last day]
   const FIXED = [
-    ['christmas', 'christmas', '12-01', '12-22'],      // Christmas season
-    ['quaid', 'pakistan', '12-23', '12-27'],           // Quaid-e-Azam Day and Christmas, 25 Dec
+    ['quaid', 'quaid', '12-01', '12-27'],              // Quaid-e-Azam Day, 25 Dec
     ['newyear', 'newyear', '12-28', '12-31'],          // New Year's Day, 1 Jan
     ['newyear', 'newyear', '01-01', '01-04'],
     ['defence', 'defence', '09-04', '09-06'],          // Defence Day, 6 Sep
@@ -279,7 +278,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   const root = document.documentElement;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = '/assets/css/festive.css?v=1';
+  link.href = '/assets/css/festive.css?v=2';
   // Switch colours and add decorations only once the styles are ready, so there's no half-styled moment
   link.onload = () => {
     root.dataset.fest = pick[0];
@@ -287,7 +286,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     // The New Year greeting names the coming year
     root.dataset.festYear = pick[0] === 'newyear' && md > '01-04' ? y + 1 : y;
     const s = document.createElement('script');
-    s.src = '/assets/js/festive.js?v=1';
+    s.src = '/assets/js/festive.js?v=2';
     document.body.appendChild(s);
   };
   document.head.appendChild(link);

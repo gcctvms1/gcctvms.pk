@@ -3,13 +3,6 @@
    after them re-colour the whole site with those colours. */
 
 /* ---------- Palettes ---------- */
-html[data-fest-look=christmas] {
-  --purple: #B3122E; --purple-deep: #0A2A1F; --plum: #8E1226; --violet: #D62839; --navy: #0E3B2C; --blue: #0E5A3C;
-  --line: #E8DED4; --soft: #FBF6F0; --f-tint: #FBECEA; --f-on-dark: #E4EEE7;
-  --f-a: #F3D27A; --f-b: #E5383B; --f-c: #3FA34D; --f-lantern: #D62839;
-  --f-banner: linear-gradient(90deg, #0A2A1F 0%, #0E5A3C 35%, #B3122E 75%, #C81F33 100%)
-}
-
 html[data-fest-look=newyear] {
   --purple: #2E4CC9; --purple-deep: #070E26; --plum: #24399A; --violet: #5470F0; --navy: #0B1638; --blue: #6A3FC9;
   --line: #DFE4F2; --soft: #F4F6FC; --f-tint: #EAEEFC; --f-on-dark: #DCE3F7;
@@ -17,7 +10,15 @@ html[data-fest-look=newyear] {
   --f-banner: linear-gradient(90deg, #070E26 0%, #1F3A93 45%, #6A3FC9 100%)
 }
 
-/* Pakistan Day, Independence Day, Quaid-e-Azam Day: flag green and white */
+/* Quaid-e-Azam Day: deep green, white marble and gold, after the Mazar-e-Quaid */
+html[data-fest-look=quaid] {
+  --purple: #0B5133; --purple-deep: #021A10; --plum: #073D26; --violet: #A98432; --navy: #06301F; --blue: #14613F;
+  --line: #E6E1D0; --soft: #FAF8F1; --f-tint: #F1EEDF; --f-on-dark: #E6EDE4;
+  --f-a: #E3C36B; --f-b: #2F9E66; --f-c: #F5E9C4; --f-lantern: #FFFFFF;
+  --f-banner: linear-gradient(90deg, #021A10 0%, #06301F 30%, #0B5133 70%, #6E5618 100%)
+}
+
+/* Pakistan Day, Independence Day: flag green and white */
 html[data-fest-look=pakistan] {
   --purple: #05683A; --purple-deep: #01250F; --plum: #01411C; --violet: #1B9A59; --navy: #01411C; --blue: #0B7A45;
   --line: #D6E8DC; --soft: #F2F9F4; --f-tint: #E4F3E9; --f-on-dark: #D9EFE1;
@@ -94,7 +95,7 @@ html[data-fest] .dock__panel::before { background: linear-gradient(90deg, var(--
 html[data-fest] .hero__kicker,
 html[data-fest] .footer__contact .ic,
 html[data-fest] .ticker span::after { color: var(--f-c) }
-html[data-fest-look=christmas] .hero__kicker { color: var(--f-a) }
+html[data-fest-look=quaid] .hero__kicker { color: var(--f-a) }
 html[data-fest] .hero__note,
 html[data-fest] .why__lead,
 html[data-fest] .feature p,
@@ -169,6 +170,13 @@ html[data-fest] .compare__col--on { box-shadow: 0 14px 30px -18px color-mix(in s
   mix-blend-mode: color
 }
 html[data-fest] .page-hero::after { filter: grayscale(1) }
+/* Quaid-e-Azam Day: green globe and hero, so the gold stays an accent */
+html[data-fest-look=quaid] .fest-hero::before { background: #1F8A57 }
+html[data-fest-look=quaid] .page-hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(31, 138, 87, .4), transparent 55%),
+    linear-gradient(135deg, #04301D 0%, #020A06 100%)
+}
 
 /* ---------- Decorations (added by festive.js) ---------- */
 .fa { fill: var(--f-a) } .fb { fill: var(--f-b) } .fc { fill: var(--f-c) }
@@ -311,11 +319,20 @@ html[data-fest] .page-hero::after { filter: grayscale(1) }
   animation-direction: reverse
 }
 
+.fest-motif.mazar {
+  width: 372px;
+  height: 279px;
+  right: 2%;
+  bottom: -12px;
+  opacity: .88;
+  animation: none
+}
+
 .fest-motif.still {
   animation: none
 }
 
-/* Hanging ornaments (lanterns, ketupat, baubles, stars) */
+/* Hanging ornaments (lanterns, crescents, stars) */
 .fest-hang {
   position: absolute;
   top: 0;
@@ -413,6 +430,7 @@ html[data-fest] .page-hero::after { filter: grayscale(1) }
   .fest-banner .fest-wrap { gap: 8px; padding: 6px 44px 6px 12px }
   .fest-ico.end { display: none }
   .fest-motif { width: 280px; height: 280px; right: -100px; bottom: -100px }
+  .fest-motif.mazar { width: 260px; height: 195px; right: -30px; bottom: -8px; opacity: .3 }
   .fest-motif.small,
   .fest-p:nth-child(n+9),
   .fest-hang.side { display: none }

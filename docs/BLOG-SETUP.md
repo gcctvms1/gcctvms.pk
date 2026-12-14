@@ -1,4 +1,4 @@
-# Blog setup (Contentful → gcctvms.pk/blog)
+# Blog setup (Contentful → gcctvmspk.com/blog)
 
 Posts are written in Contentful. Every **30 minutes** a GitHub Action
 (`.github/workflows/blog-and-deploy.yml`) runs `scripts/build-blog.mjs`, which turns every
@@ -80,7 +80,7 @@ From then on, every run of the workflow updates `live` and Hostinger deploys it 
 
 | Name | Default | Use |
 |---|---|---|
-| `SITE_URL` | `https://gcctvms.pk` | Domain used in canonical links, sitemap and structured data. |
+| `SITE_URL` | `https://gcctvmspk.com` | Domain used in canonical links, sitemap and structured data. |
 | `LIVE_URL` | `https://gcctvmspk.com` | Where the FTP upload is served; used to check whether an upload is needed. |
 | `CONTENTFUL_ENVIRONMENT` | `master` | Contentful environment. |
 | `CONTENT_TYPE_ID` | `blogPk` | API identifier of the Blog Post content type, if yours is different. |

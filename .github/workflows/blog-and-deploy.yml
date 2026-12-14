@@ -21,7 +21,7 @@ concurrency:
 env:
   LIVE_URL: ${{ vars.LIVE_URL || 'https://gcctvmspk.com' }} # where the FTP upload is served
   SITE_DIR: gcctvms.pk                       # folder in this repo that holds the website
-  SITE_URL: ${{ vars.SITE_URL || 'https://gcctvms.pk' }}
+  SITE_URL: ${{ vars.SITE_URL || 'https://gcctvmspk.com' }}
   HAS_CONTENTFUL: ${{ secrets.CONTENTFUL_SPACE_ID != '' && secrets.CONTENTFUL_DELIVERY_TOKEN != '' }}
   # FTP upload runs whenever the FTP_* secrets are set (set the variable USE_FTP = false to turn it off).
   HAS_FTP: ${{ vars.USE_FTP != 'false' && secrets.FTP_SERVER != '' && secrets.FTP_USERNAME != '' && secrets.FTP_PASSWORD != '' }}

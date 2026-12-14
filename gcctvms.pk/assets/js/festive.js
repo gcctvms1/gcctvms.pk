@@ -18,11 +18,6 @@
   var star5 = 'M0-10L2.9-3.1 10.5-3.1 4.4 1.4 6.8 8.7 0 4.3-6.8 8.7-4.4 1.4-10.5-3.1-2.9-3.1Z';
 
   var ART = {
-    snowflake: function (cls) {
-      var arm = '<path d="M0 0V-86M0-30l-16-16M0-30l16-16M0-58l-12-12M0-58l12-12" fill="none" class="sw" stroke-width="6" stroke-linecap="round"/>';
-      return svg('-100 -100 200 200', ring(6, 0, function (a) { return '<g transform="rotate(' + a + ')">' + arm + '</g>'; }) +
-        '<circle r="12" fill="none" class="sa" stroke-width="5"/>', cls || 'fest-motif');
-    },
     firework: function (cls) {
       var c = ['sa', 'sb', 'sc'], f = ['fa', 'fb', 'fc'];
       return svg('-100 -100 200 200',
@@ -60,6 +55,22 @@
           return '<path d="M' + (x - 7) + ' 60V-14H' + (x + 7) + 'V60ZM' + (x - 10) + '-14H' + (x + 10) + 'V-20H' + (x - 10) + 'ZM' + (x - 7) + '-22Q' + x + '-32 ' + x + '-46Q' + x + '-32 ' + (x + 7) + '-22Z" class="fc"/>';
         }).join('') + '<path d="M-78 62H78" class="sa" stroke-width="4" stroke-linecap="round"/>', 'fest-motif still');
     },
+    // Mazar-e-Quaid, Karachi: white marble dome, sloping walls and tall pointed arch on its terrace
+    mazar: function () {
+      return svg('0 0 400 300',
+        '<circle cx="200" cy="130" r="128" fill="none" class="sa" stroke-width="1.5" stroke-dasharray="2 7"/>' +
+        '<path d="M200 22V42" class="sa" stroke-width="3" stroke-linecap="round"/><circle cx="200" cy="20" r="4" class="fa"/>' +
+        '<path d="M128 118C124 70 160 42 200 40C240 42 276 70 272 118Z" class="fw"/>' +
+        '<path d="M200 40C240 42 276 70 272 118H232C238 84 222 54 200 40Z" class="fp" opacity=".16"/>' +
+        '<path d="M112 118H288L308 250H92Z" class="fw"/>' +
+        '<path d="M264 118H288L308 250H276Z" class="fp" opacity=".16"/>' +
+        '<path d="M110 128H290" class="sa" stroke-width="3"/>' +
+        '<path d="M160 250V188C160 162 184 152 200 138C216 152 240 162 240 188V250" class="fp"/>' +
+        '<path d="M160 250V188C160 162 184 152 200 138C216 152 240 162 240 188V250" fill="none" class="sa" stroke-width="3"/>' +
+        '<path d="M178 250V202C178 188 191 182 200 173C209 182 222 188 222 202V250Z" class="fa" opacity=".85"/>' +
+        '<path d="M60 250H340V262H60ZM36 264H364V276H36ZM12 278H388V292H12Z" class="fw"/>' +
+        '<path d="M60 263H340M36 277H364" class="sa" stroke-width="2"/>', 'fest-motif mazar');
+    },
     // Hanging ornaments: a string from the top, then the ornament
     lantern: function (len) {
       return svg('0 0 60 ' + (len + 96),
@@ -84,24 +95,11 @@
         '<path d="M30 0V' + (len + 10) + '" class="sa" stroke-width="1.5"/><g transform="translate(30 ' + (len + 34) + ')">' +
         '<path d="M2-25A25 25 0 1 0 24 10A21 21 0 1 1 2-25Z" class="fl"/><path d="' + star5 + '" class="fa" transform="translate(9 -8) rotate(20) scale(.95)"/></g>');
     },
-    bauble: function (len) {
-      return svg('0 0 60 ' + (len + 76),
-        '<path d="M30 0V' + (len + 4) + '" class="sa" stroke-width="1.5"/>' +
-        '<g transform="translate(0 ' + len + ')"><rect x="23" y="2" width="14" height="10" rx="2" class="fa"/>' +
-        '<circle cx="30" cy="40" r="28" class="fl"/>' +
-        '<path d="M3 40Q30 52 57 40" fill="none" class="sa" stroke-width="4"/>' +
-        '<ellipse cx="20" cy="28" rx="7" ry="10" fill="rgba(255,255,255,.35)" transform="rotate(-25 20 28)"/></g>');
-    },
     star: function (len) {
       return svg('0 0 60 ' + (len + 60),
         '<path d="M30 0V' + (len + 8) + '" class="sa" stroke-width="1.5"/>' +
         '<g transform="translate(30 ' + (len + 30) + ')"><circle r="24" class="fa" opacity=".25"/>' +
         '<path d="' + star5 + '" class="fa" transform="scale(2.6)"/></g>');
-    },
-    tree: function (cls) {
-      return svg('0 0 32 32', '<path d="M16 6L25 18H20L27 27H5L12 18H7Z" fill="#3FA34D"/><rect x="14" y="27" width="4" height="4" fill="#8B5A2B"/>' +
-        '<path d="' + star5 + '" class="fa" transform="translate(16 6) scale(.55)"/>' +
-        '<circle cx="13" cy="20" r="1.5" fill="#E5383B"/><circle cx="19" cy="23" r="1.5" class="fa"/><circle cx="17" cy="15" r="1.3" fill="#E5383B"/>', cls);
     },
     crescentIco: function (cls) {
       return svg('-16 -16 32 32', '<path d="M0-13A13 13 0 1 0 12 5A11 11 0 1 1 0-13Z" class="fa"/>' +
@@ -121,12 +119,9 @@
 
   // ---------- Each occasion's look ----------
   var FEST = {
-    christmas: { icon: 'tree', motif: 'snowflake', small: true, hang: 'bauble', fx: 'snow',
-      words: [['en', 'Merry Christmas'], ['ur', 'کرسمس مبارک'], ['en', 'Season’s Greetings']],
-      text: 'Merry Christmas and season’s greetings from GCCTVMS Pakistan.' },
-    quaid: { icon: 'pkIco', motif: 'pakistan', small: false, hang: 'star', fx: 'star',
-      words: [['en', 'Quaid-e-Azam Day'], ['ur', 'یومِ قائدِ اعظم'], ['en', 'Merry Christmas to all celebrating']],
-      text: 'Remembering Quaid-e-Azam Muhammad Ali Jinnah on 25 December, and Merry Christmas to all celebrating.' },
+    quaid: { icon: 'pkIco', motif: 'mazar', small: false, hang: 'moonstar', fx: 'star',
+      words: [['en', 'Quaid-e-Azam Day, 25 December'], ['ur', 'یومِ قائدِ اعظم'], ['en', 'Unity, Faith, Discipline'], ['ur', 'ایمان، اتحاد، نظم']],
+      text: 'Quaid-e-Azam Day, 25 December. Remembering Muhammad Ali Jinnah, founder of Pakistan. Unity, Faith, Discipline.' },
     newyear: { icon: 'sparkleIco', motif: 'firework', small: true, hang: 'star', fx: 'confetti',
       words: [['en', 'Happy New Year ' + year], ['ur', 'نیا سال مبارک']],
       text: 'Happy New Year ' + year + ' from GCCTVMS Pakistan.' },
