@@ -397,7 +397,8 @@ button, input, select, textarea { font: inherit; }
 .footer__bottom { position: relative; border-top: 1px solid rgba(255, 255, 255, .7); background: var(--purple-deep); padding: 22px 0; font-size: 15px; text-align: center; font-weight: 400; }
 
 /* Floating call button (mobile) */
-.call-float { position: fixed; right: 18px; bottom: 18px; width: 56px; height: 56px; border-radius: 50%; background: var(--grad); color: #fff; display: none; place-items: center; font-size: 24px; box-shadow: 0 10px 30px -8px rgba(107, 1, 129, .8); z-index: 60; }
+/* Left side: the live chat bubble sits bottom right */
+.call-float { position: fixed; left: 18px; bottom: 18px; width: 56px; height: 56px; border-radius: 50%; background: var(--grad); color: #fff; display: none; place-items: center; font-size: 24px; box-shadow: 0 10px 30px -8px rgba(107, 1, 129, .8); z-index: 60; }
 .call-float:hover { color: #fff; }
 
 /* Reveal on scroll */
