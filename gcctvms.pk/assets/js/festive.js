@@ -190,11 +190,11 @@
     var greet = f.words.map(function (w) { return '<span lang="' + w[0] + '"' + (w[0] === 'ur' ? ' dir="rtl"' : '') + '>' + w[1] + '</span>'; }).join('<i aria-hidden="true">·</i>');
     var group = '<span class="fest-greet">' + ART[f.icon]('fest-ico') + greet + '</span>' +
       '<span class="fest-info">24/7 CCTV monitoring by GCCTVMS</span>' +
-      '<a class="fest-info" href="tel:+923418040054">+92 341 8040054</a>';
+      '<a class="fest-info" href="https://cal.com/mudassirali/30min" target="_blank" rel="noopener">Schedule a Call</a>';
     bar.setAttribute('aria-label', f.text);
     // On phones the row scrolls like a ticker, so it is repeated once to loop smoothly
     bar.innerHTML = '<div class="fest-wrap"><div class="fest-row"><div class="fest-track"><div class="fest-group">' + group +
-      '</div><div class="fest-group fest-dup" aria-hidden="true">' + group.replace('href="tel:', 'tabindex="-1" href="tel:') +
+      '</div><div class="fest-group fest-dup" aria-hidden="true">' + group.replace('<a ', '<a tabindex="-1" ') +
       '</div></div></div><button class="fest-x" type="button" aria-label="Close greeting">×</button></div>';
     var top = document.querySelector('.topbar');
     document.body.insertBefore(bar, top || document.body.firstChild);

@@ -286,7 +286,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     // The New Year greeting names the coming year
     root.dataset.festYear = pick[0] === 'newyear' && md > '01-04' ? y + 1 : y;
     const s = document.createElement('script');
-    s.src = '/assets/js/festive.js?v=3';
+    s.src = '/assets/js/festive.js?v=4';
     document.body.appendChild(s);
   };
   document.head.appendChild(link);
